@@ -20,7 +20,7 @@ const Projects = function () {
 
   return (
     <>
-      <h1 className="mb-4 mt-20 text-4xl tracking-tight font-extrabold text-center text-gray-900
+      <h1 className="mb-4 mt-20 text-4xl tracking-tight font-extrabold text-center text-white
         dark:text-white"> Projects </h1>
       <p className="projects-subtitle">
         Real-world platforms and websites delivered for clients in Algeria's innovation,
