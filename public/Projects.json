@@ -1,0 +1,205 @@
+[
+  {
+    "name": "Algerian Blue Innovation Cluster (ABIC)",
+    "category": "Institutional cluster website",
+    "url": "https://algerianbluecluster.com/",
+    "logo": "https://algerianbluecluster.com/assets/images/logos/abic-white.png",
+    "role": "Web platform design and development",
+    "services": [
+      "Information architecture",
+      "Content structuring & integration",
+      "Forms & user journeys",
+      "Administration dashboard",
+      "Responsive design"
+    ],
+    "theme": {
+      "bg": "#0b1d3a",
+      "surface": "#0f2440",
+      "primary": "#00aeff",
+      "accent": "#0388c5",
+      "text": "#ffffff",
+      "muted": "#a9bcd6",
+      "font": "'Syne', sans-serif",
+      "palette": ["#0b1d3a", "#00aeff", "#0388c5", "#1a3a5c"]
+    }
+  },
+  {
+    "name": "ESG Excellence Summit",
+    "category": "International institutional summit platform",
+    "url": "https://www.esgexcellence.org/",
+    "logo": "https://www.esgexcellence.org/logo.svg",
+    "role": "Architecture design and front-end / back-end development",
+    "services": [
+      "Registration & participation journeys",
+      "Forms & data-collection tools",
+      "Administration dashboard",
+      "Responsive layouts"
+    ],
+    "theme": {
+      "bg": "#dfe6e2",
+      "surface": "#eef2ef",
+      "primary": "#014c6c",
+      "accent": "#12674f",
+      "text": "#1b1b18",
+      "muted": "#3e3e3a",
+      "font": "'Funnel Display', sans-serif",
+      "palette": ["#014c6c", "#12674f", "#68ddd4", "#dfe6e2"]
+    }
+  },
+  {
+    "name": "Algeria Startup Challenge (8th edition)",
+    "category": "National startup competition",
+    "url": "https://www.algeriastartupchallenge.com/Edition8/",
+    "logo": "https://www.algeriastartupchallenge.com/static/Assets/images/Proto/Edition8/image%201.png",
+    "role": "Web development",
+    "services": [
+      "Startup registration management",
+      "Programme & participant tracking",
+      "Programme & partner showcases",
+      "Registration journeys",
+      "Responsive design"
+    ],
+    "theme": {
+      "bg": "#1e2a5a",
+      "surface": "#1f2e55",
+      "primary": "#e0552f",
+      "accent": "#f16d45",
+      "text": "#ffffff",
+      "muted": "#b6c2d6",
+      "font": "'Montserrat', sans-serif",
+      "palette": ["#e0552f", "#f16d45", "#1e2a5a", "#fff3ed"]
+    }
+  },
+  {
+    "name": "GreenRoots",
+    "category": "Agricultural sourcing platform",
+    "url": "https://greenroots.dz",
+    "role": "Web development",
+    "services": [
+      "Producer & buyer journeys",
+      "Profile / product / content structuring",
+      "Forms",
+      "Matchmaking features"
+    ],
+    "theme": {
+      "bg": "#f4faf4",
+      "surface": "#ffffff",
+      "primary": "#3f9b3b",
+      "accent": "#015e94",
+      "text": "#1a1a1a",
+      "muted": "#525252",
+      "font": "'Open Sans', sans-serif",
+      "palette": ["#69c765", "#015e94", "#008cdd", "#1a1a1a"]
+    }
+  },
+  {
+    "name": "FilahaTech",
+    "category": "Digital agriculture platform",
+    "url": "https://filahatech.dz",
+    "role": "Web development",
+    "services": [
+      "Digital agricultural ecosystem structure",
+      "Stakeholder & solution showcases",
+      "User journeys",
+      "Editorial content organization"
+    ],
+    "theme": {
+      "bg": "#0a0a0a",
+      "surface": "#141414",
+      "primary": "#16a34a",
+      "accent": "#d97904",
+      "text": "#ffffff",
+      "muted": "#a3a3a3",
+      "font": "system-ui, sans-serif",
+      "palette": ["#16a34a", "#d97904", "#c9f24a", "#000000"]
+    }
+  },
+  {
+    "name": "Marine Arc",
+    "category": "Marine industry ecosystem platform",
+    "url": "https://marine-arc.com/",
+    "logo": "https://marine-arc.com/assets/images/marine-arc-logo-new.png",
+    "role": "Web development",
+    "services": [
+      "Professional & expert directory",
+      "Service-request journeys",
+      "Matchmaking",
+      "Sector-specific B2B architecture"
+    ],
+    "theme": {
+      "bg": "#ecfeff",
+      "surface": "#ffffff",
+      "primary": "#0891b2",
+      "accent": "#0e7490",
+      "text": "#164e63",
+      "muted": "#3f6b7a",
+      "font": "'Inter', sans-serif",
+      "palette": ["#0891b2", "#0e7490", "#164e63", "#cffafe"]
+    }
+  },
+  {
+    "name": "Rhinotenders / Rhino CDC",
+    "category": "Public tender management platform",
+    "url": "https://rhinotenders.com/en",
+    "logo": "https://rhinotenders.com/images/rhino-mark.png",
+    "role": "Back-end development of Rhino CDC and maintenance of the Rhinotenders WordPress website",
+    "services": [
+      "Specifications-document order management",
+      "Submission tracking",
+      "Integration with existing platform",
+      "WordPress administration & security"
+    ],
+    "theme": {
+      "bg": "#111827",
+      "surface": "#1f2937",
+      "primary": "#22c55e",
+      "accent": "#f97316",
+      "text": "#ffffff",
+      "muted": "#9ca3af",
+      "font": "system-ui, sans-serif",
+      "palette": ["#111827", "#22c55e", "#f97316", "#3b82f6"]
+    }
+  },
+  {
+    "name": "Mapping",
+    "category": "Mapping and data-visualization tool",
+    "url": "https://mapping.soolvit.com/",
+    "logo": "https://soolvit.com/storage/LandingPages/home/soolvit-logo2.png",
+    "role": "Server-side data processing and client-side mapping integration",
+    "services": [
+      "Geolocation tracking",
+      "Activity-data tracking",
+      "Interactive maps"
+    ],
+    "theme": {
+      "bg": "#f5f7ff",
+      "surface": "#ffffff",
+      "primary": "#324697",
+      "accent": "#e05f00",
+      "text": "#00325b",
+      "muted": "#4a5a7a",
+      "font": "'Montserrat', sans-serif",
+      "palette": ["#324697", "#ff6d00", "#f07f56", "#00325b"]
+    }
+  },
+  {
+    "name": "Kolomb",
+    "category": "Client-facing web application",
+    "url": "https://kolomb.com/",
+    "role": "Front-end development and integration with back-end services",
+    "services": [
+      "Front-end interface development",
+      "Back-end service integration"
+    ],
+    "theme": {
+      "bg": "#042020",
+      "surface": "#084444",
+      "primary": "#00e09d",
+      "accent": "#00e09d",
+      "text": "#ffffff",
+      "muted": "#9cc7c2",
+      "font": "'Plus Jakarta Sans', sans-serif",
+      "palette": ["#042020", "#084444", "#00e09d", "#f5f5f5"]
+    }
+  }
+]
