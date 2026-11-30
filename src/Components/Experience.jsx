@@ -25,7 +25,7 @@ const Experience = function () {
 
   return (
     <>
-      <h1 className="mb-8 mt-20 text-4xl tracking-tight font-extrabold text-center text-gray-900 
+      <h1 className="mb-8 mt-20 text-4xl tracking-tight font-extrabold text-center text-white
         dark:text-white"> Work Experiences </h1>
       <section className="experience-section" id="section-experience">
         <WorkExperience workData={workData} />

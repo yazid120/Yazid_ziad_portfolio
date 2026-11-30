@@ -1,14 +1,13 @@
-import React, { useState } from "react";
+import React, { useState, useRef, useLayoutEffect } from "react";
+
+const VISIBLE_PROJECTS = 3;
 
 const DEFAULT_THEME = {
   bg: "#1e293b",
   surface: "#1a2332",
   primary: "#3b82f6",
   accent: "#6366f1",
-  text: "#ffffff",
-  muted: "#94a3b8",
   font: "inherit",
-  palette: [],
 };
 
 function getHost(url) {
@@ -35,60 +34,79 @@ function ProjectLogo({ project }) {
 
   if (project.logo && !failed) {
     return (
-      <div className="project-logo">
-        <img
-          src={project.logo}
-          alt={`${project.name} logo`}
-          loading="lazy"
-          referrerPolicy="no-referrer"
-          onError={() => setFailed(true)}
-        />
-      </div>
+      <img
+        className="project-logo"
+        src={project.logo}
+        alt={`${project.name} logo`}
+        loading="lazy"
+        referrerPolicy="no-referrer"
+        onError={() => setFailed(true)}
+      />
     );
   }
-  return <div className="project-logo project-monogram">{getInitials(project.name)}</div>;
+  return <div className="project-monogram">{getInitials(project.name)}</div>;
 }
 
 function WorkProjects({ projectsData }) {
+  const listRef = useRef(null);
+  const [maxHeight, setMaxHeight] = useState(null);
+
+  // Limit the list height to the first 3 cards; the rest is reachable by scrolling
+  useLayoutEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+
+    const measure = () => {
+      const cards = list.children;
+      if (cards.length <= VISIBLE_PROJECTS) {
+        setMaxHeight(null);
+        return;
+      }
+      const last = cards[VISIBLE_PROJECTS - 1];
+      const paddingBottom = parseFloat(getComputedStyle(list).paddingBottom) || 0;
+      setMaxHeight(last.offsetTop + last.offsetHeight - list.offsetTop + paddingBottom);
+    };
+
+    measure();
+    const observer = new ResizeObserver(measure);
+    Array.from(list.children).forEach((card) => observer.observe(card));
+    return () => observer.disconnect();
+  }, [projectsData]);
+
   return (
-    <div className="projects-grid">
-      {projectsData.map((project, index) => {
+    <div
+      className="projects-list"
+      ref={listRef}
+      style={maxHeight ? { maxHeight: `${maxHeight}px` } : undefined}
+    >
+      {projectsData.map((project) => {
         const theme = { ...DEFAULT_THEME, ...project.theme };
         const style = {
           "--p-bg": theme.bg,
           "--p-surface": theme.surface,
           "--p-primary": theme.primary,
           "--p-accent": theme.accent,
-          "--p-text": theme.text,
-          "--p-muted": theme.muted,
+          "--p-highlight": theme.highlight || theme.primary,
           "--p-font": theme.font,
         };
 
         return (
           <article key={project.name} className="project-card" style={style}>
-            <div className="project-card-top">
+            {/* Brand panel: the project's own background colors and logo */}
+            <div className="project-brand">
               <ProjectLogo project={project} />
-              <span className="project-index">{String(index + 1).padStart(2, "0")}</span>
             </div>
 
-            <span className="project-category">{project.category}</span>
-            <h2 className="project-title">{project.name}</h2>
-            <p className="project-role">{project.role}</p>
+            <div className="project-body">
+              <span className="project-category">{project.category}</span>
+              <h2 className="project-title">{project.name}</h2>
+              <p className="project-role">{project.role}</p>
 
-            <ul className="project-services">
-              {project.services.map((service) => (
-                <li key={service}>{service}</li>
-              ))}
-            </ul>
-
-            <div className="project-footer">
-              {theme.palette.length > 0 && (
-                <div className="project-palette" aria-label="Brand color palette">
-                  {theme.palette.map((color) => (
-                    <span key={color} className="project-swatch" style={{ background: color }} title={color} />
-                  ))}
-                </div>
-              )}
+              <ul className="project-services">
+                {project.services.map((service) => (
+                  <li key={service}>{service}</li>
+                ))}
+              </ul>
 
               {project.url && (
                 <a
