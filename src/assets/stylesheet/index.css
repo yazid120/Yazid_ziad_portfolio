@@ -635,6 +635,195 @@ background-color: #042c44;
   color: #6366f1;
 }
 
+/* ── Projects Cards (each card themed with its client's brand colors) ── */
+.projects-subtitle {
+  max-width: 640px;
+  margin: 0 auto 2.5rem;
+  padding: 0 16px;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.projects-section {
+  padding: 0 8%;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.project-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  border-radius: 14px;
+  color: var(--p-text);
+  background:
+    radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, var(--p-primary) 22%, transparent) 0%, transparent 60%),
+    linear-gradient(160deg, var(--p-bg) 0%, var(--p-surface) 100%);
+  border: 1px solid color-mix(in srgb, var(--p-primary) 25%, transparent);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* brand color bar on top */
+.project-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--p-primary), var(--p-accent));
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--p-primary);
+  box-shadow: 0 14px 38px color-mix(in srgb, var(--p-primary) 30%, rgba(0, 0, 0, 0.35));
+}
+
+.project-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.project-logo {
+  height: 48px;
+  min-width: 48px;
+  max-width: 150px;
+  display: flex;
+  align-items: center;
+}
+
+.project-logo img {
+  max-height: 44px;
+  max-width: 150px;
+  object-fit: contain;
+}
+
+.project-monogram {
+  width: 48px;
+  justify-content: center;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--p-primary), var(--p-accent));
+  color: #fff;
+  font-family: var(--p-font);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+}
+
+.project-index {
+  color: var(--p-primary);
+  font-family: var(--p-font);
+  font-weight: 700;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.85;
+}
+
+.project-category {
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--p-primary) 16%, transparent);
+  color: var(--p-primary);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin-bottom: 0.6rem;
+}
+
+.project-title {
+  color: var(--p-text);
+  font-family: var(--p-font);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.project-role {
+  color: var(--p-muted);
+  font-size: 0.85rem;
+  margin-top: 0.35rem;
+}
+
+.project-services {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.project-services li {
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--p-text) 6%, transparent);
+  border: 1px solid color-mix(in srgb, var(--p-accent) 35%, transparent);
+  color: var(--p-text);
+  font-size: 0.76rem;
+}
+
+.project-footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding-top: 1rem;
+  border-top: 1px solid color-mix(in srgb, var(--p-text) 12%, transparent);
+}
+
+.project-palette {
+  display: flex;
+}
+
+.project-swatch {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--p-bg);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--p-text) 20%, transparent);
+}
+
+.project-swatch + .project-swatch {
+  margin-left: -6px;
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--p-primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.project-link:hover {
+  color: var(--p-accent);
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .projects-section {
+    padding: 0 16px;
+  }
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ── Certification Cards ── */
 .certification-section {
   padding: 0 8%;

@@ -10,6 +10,7 @@ import Services from './Components/Services';
 const PresentationSection = React.lazy(() => import('./Components/presentation_part'));
 const Stars = React.lazy(() => import('./Components/Stars'));
 const Experience = React.lazy(() => import('./Components/Experience'));
+const Projects = React.lazy(() => import('./Components/Projects'));
 const Skills = React.lazy(() => import('./Components/Skills'));
 const Contact = React.lazy(() => import('./Components/Contact'));
 
@@ -40,6 +41,8 @@ function App() {
         <Stars />
 
         <Experience />
+
+        <Projects />
 
         <Certification/>
 
