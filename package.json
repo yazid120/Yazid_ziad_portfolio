@@ -10,7 +10,8 @@
     "deploy": "gh-pages -d dist",
     "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
     "test:contact": "node --test tests/contact.test.js",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:moon": "node --test tests/moonConfig.test.js"
   },
   "proxy": "http://127.0.0.1:3000",
   "dependencies": {
@@ -20,6 +21,7 @@
     "@material-tailwind/react": "^2.1.0",
     "@mui/material": "^5.16.5",
     "@react-pdf/renderer": "^3.1.12",
+    "@react-three/fiber": "^8.18.0",
     "axios": "^1.4.0",
     "flowbite": "^1.8.1",
     "flowbite-react": "^0.5.0",
@@ -30,7 +32,8 @@
     "react-pdf": "^7.3.3",
     "react-router-dom": "^6.15.0",
     "react-scroll": "^1.8.9",
-    "swiper": "^12.0.2"
+    "swiper": "^12.0.2",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@types/react": "^18.2.15",

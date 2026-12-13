@@ -85,7 +85,36 @@ button:focus-visible {
   max-width: 64rem;
   margin: 0 auto;
   text-align: center;
+  position: relative;
+  isolation: isolate;
 }
+
+/* Hero content sits above the 3D moon backdrop */
+.hero-section > *:not(.hero-moon) {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-moon {
+  position: absolute;
+  top: 1.5rem;
+  right: 1rem;
+  width: 150px;
+  aspect-ratio: 1;
+  z-index: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  transition: opacity 1.2s ease;
+}
+
+@media (max-width: 640px) {
+  .hero-moon {
+    top: 0.5rem;
+    right: 0.25rem;
+    width: 80px;
+  }
+}
+
 
 .hero-avatar-wrapper {
   position: relative;
@@ -97,16 +126,14 @@ button:focus-visible {
   position: absolute;
   inset: -6px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #3b82f6, #8b5cf6, #3b82f6);
-  background-size: 200% 200%;
+  background: conic-gradient(from 0deg, #3b82f6, #8b5cf6, #3b82f6);
   animation: ring-spin 4s linear infinite;
+  will-change: transform;
   z-index: 0;
 }
 
 @keyframes ring-spin {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+  to { transform: rotate(360deg); }
 }
 
 .hero-avatar {

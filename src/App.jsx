@@ -1,4 +1,4 @@
-import React, { Suspense, useState, useEffect } from 'react';
+import React, { Suspense, useState } from 'react';
 import Navigationbar from './partials/Navbar';
 import Footer from './partials/footer';
 import Dark_Light_mode from './Components/Light_dark_mode';
@@ -16,21 +16,8 @@ const Contact = React.lazy(() => import('./Components/Contact'));
 
 
 function App() {
-  const [loading, setLoading] = useState(true);
   const [showServices, setShowServices] = useState(false);
 
-  useEffect(() => {
-    // Set a delay of 1 second
-    const timer = setTimeout(() => {
-      setLoading(false);
-    }, 1000);
-    
-    return () => clearTimeout(timer);
-  }, []);
-
-  if (loading) {
-    return <LoadingSpinner />;
-  }
   return (
   <>
   {/*** NavBar component ***/}

@@ -78,3 +78,45 @@
     transform: translateY(-2000px);
   }
 }
+
+/* ── Star refinements: round soft stars, depth, glow and twinkle ── */
+#stars, #stars::after,
+#stars2, #stars2::after,
+#stars3, #stars3::after {
+  border-radius: 50%;
+}
+
+#stars, #stars2, #stars3 {
+  will-change: transform, opacity;
+}
+
+/* Far layer: small and dim */
+#stars {
+  opacity: 0.45;
+}
+
+/* Middle layer: brighter, slow twinkle */
+#stars2 {
+  opacity: 0.7;
+  animation: animStar 100s linear infinite, twinkle 6s ease-in-out infinite alternate;
+}
+
+/* Near layer: brightest, twinkles out of phase (no filter: too costly on large animated layers) */
+#stars3 {
+  opacity: 1;
+  animation: animStar 150s linear infinite, twinkle 4s ease-in-out infinite alternate -2s;
+}
+
+@keyframes twinkle {
+  from { opacity: var(--twinkle-low, 0.45); }
+  to   { opacity: var(--twinkle-high, 0.95); }
+}
+
+#stars2 { --twinkle-low: 0.4;  --twinkle-high: 0.8; }
+#stars3 { --twinkle-low: 0.55; --twinkle-high: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  #stars, #stars2, #stars3 {
+    animation: none;
+  }
+}
