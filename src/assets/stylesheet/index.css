@@ -97,21 +97,23 @@ button:focus-visible {
 
 .hero-moon {
   position: absolute;
-  left: 50%;
-  top: 52%;
-  width: min(100%, 720px);
+  top: 1.5rem;
+  right: 0;
+  width: 220px;
   aspect-ratio: 1;
-  transform: translate(-50%, -50%);
   z-index: 0;
   pointer-events: none;
+  mix-blend-mode: screen;
   transition: opacity 1.2s ease;
 }
 
 @media (max-width: 640px) {
   .hero-moon {
-    width: min(100%, 520px);
+    top: 0.5rem;
+    width: 110px;
   }
 }
+
 
 .hero-avatar-wrapper {
   position: relative;

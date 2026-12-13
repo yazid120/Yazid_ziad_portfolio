@@ -30,7 +30,7 @@ const GLOW_FRAGMENT = /* glsl */ `
   varying vec2 vUv;
   void main() {
     float facing = clamp(-dot(vNormal, vec3(0.0, 0.0, 1.0)), 0.0, 1.0);
-    float intensity = pow(facing, 1.2) * 2.2;
+    float intensity = pow(facing, 1.4) * 1.3;
     gl_FragColor = vec4(mix(colorA, colorB, vUv.y), clamp(intensity, 0.0, 1.0));
   }
 `;
@@ -61,7 +61,7 @@ function Moon({ motion, pointer, onReady }) {
   map.colorSpace = SRGBColorSpace;
 
   const glowUniforms = useMemo(
-    () => ({ colorA: { value: new Color("#3b82f6") }, colorB: { value: new Color("#8b5cf6") } }),
+    () => ({ colorA: { value: new Color("#ffffff") }, colorB: { value: new Color("#e0e7ff") } }),
     []
   );
 
@@ -80,7 +80,7 @@ function Moon({ motion, pointer, onReady }) {
     <group ref={group}>
       <mesh ref={sphere} rotation={[0.1, -1.2, 0]}>
         <sphereGeometry args={[1, 64, 64]} />
-        <meshStandardMaterial map={map} roughness={1} metalness={0} />
+        <meshStandardMaterial map={map} roughness={1} metalness={0} emissive="#ffffff" emissiveIntensity={0.12} />
       </mesh>
       <mesh scale={1.22}>
         <sphereGeometry args={[1, 64, 64]} />
@@ -154,9 +154,8 @@ export default function Moon3D({ dark }) {
           camera={{ position: [0, 0, 3], fov: 45 }}
           gl={{ alpha: true, antialias: true, powerPreference: "low-power" }}
         >
-          <ambientLight intensity={0.06} />
-          <directionalLight position={[-3, 1.5, 1]} intensity={3.2} color="#dbeafe" />
-          <directionalLight position={[3, 0.5, -1]} intensity={1.2} color="#8b5cf6" />
+          <ambientLight intensity={0.6} />
+          <directionalLight position={[-2, 1.5, 2]} intensity={4} color="#ffffff" />
           <Suspense fallback={null}>
             <Moon motion={motion} pointer={pointer} onReady={onReady} />
           </Suspense>
