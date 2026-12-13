@@ -34,3 +34,10 @@ export function textureUrl(baseUrl, file) {
   const base = baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`;
   return `${base}assets/textures/${file}`;
 }
+
+const Empty = () => null;
+
+/** Wraps a dynamic import so a failed chunk load renders nothing instead of crashing the page. */
+export function safeImport(loader) {
+  return loader().catch(() => ({ default: Empty }));
+}

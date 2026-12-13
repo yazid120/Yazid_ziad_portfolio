@@ -7,6 +7,7 @@ import {
   moonOpacity,
   supportsWebGL,
   textureUrl,
+  safeImport,
 } from "../src/three/moonConfig.js";
 
 test("one full turn takes about 2 minutes", () => {
@@ -45,4 +46,12 @@ test("supportsWebGL false when no context or throws", () => {
 test("texture URL respects Vite base path", () => {
   assert.equal(textureUrl("/", "moon.jpg"), "/assets/textures/moon.jpg");
   assert.equal(textureUrl("/Yazid_ziad_portfolio/", "moon.jpg"), "/Yazid_ziad_portfolio/assets/textures/moon.jpg");
+});
+
+test("safeImport falls back to an empty component when the chunk fails to load", async () => {
+  const mod = await safeImport(() => Promise.reject(new Error("ChunkLoadError")));
+  assert.equal(typeof mod.default, "function");
+  assert.equal(mod.default(), null);
+  const ok = { default: () => "moon" };
+  assert.equal(await safeImport(() => Promise.resolve(ok)), ok);
 });

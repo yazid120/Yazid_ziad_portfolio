@@ -1,8 +1,9 @@
 import React, { Suspense, useEffect, useState } from "react";
 import Person from "../../public/assets/images/1745831090805.jpg"
 import { Link } from "react-scroll"
+import { safeImport } from "../three/moonConfig";
 
-const Moon3D = React.lazy(() => import("./Moon3D"));
+const Moon3D = React.lazy(() => safeImport(() => import("./Moon3D")));
 
 /** Tracks the `dark` class on <body> so the moon can adapt when the theme changes. */
 function useBodyDark() {
