@@ -10,7 +10,8 @@
     "deploy": "gh-pages -d dist",
     "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
     "test:contact": "node --test tests/contact.test.js",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:moon": "node --test tests/moonConfig.test.js"
   },
   "proxy": "http://127.0.0.1:3000",
   "dependencies": {
