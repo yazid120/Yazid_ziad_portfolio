@@ -30,9 +30,9 @@ test("touch devices get a static moon", () => {
   assert.deepEqual(motionSettings({ reducedMotion: false, touch: true }), { rotate: false, followMouse: false });
 });
 
-test("opacity: desktop dark bright but translucent (0.8–0.9), light and mobile dimmer", () => {
+test("opacity: desktop dark bright (0.9–1), light and mobile dimmer", () => {
   const d = moonOpacity({ dark: true, mobile: false });
-  assert.ok(d >= 0.8 && d <= 0.9);
+  assert.ok(d >= 0.9 && d <= 1);
   assert.ok(moonOpacity({ dark: false, mobile: false }) < d);
   assert.ok(moonOpacity({ dark: true, mobile: true }) < d);
 });

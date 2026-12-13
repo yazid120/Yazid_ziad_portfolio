@@ -101,10 +101,9 @@
   animation: animStar 100s linear infinite, twinkle 6s ease-in-out infinite alternate;
 }
 
-/* Near layer: brightest with a soft glow, twinkles out of phase */
+/* Near layer: brightest, twinkles out of phase (no filter: too costly on large animated layers) */
 #stars3 {
-  opacity: 0.9;
-  filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.85)) drop-shadow(0 0 8px rgba(199, 210, 254, 0.35));
+  opacity: 1;
   animation: animStar 150s linear infinite, twinkle 4s ease-in-out infinite alternate -2s;
 }
 

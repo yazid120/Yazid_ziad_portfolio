@@ -14,7 +14,7 @@ export function motionSettings({ reducedMotion, touch }) {
 
 /** Moon canvas opacity: strongest on desktop dark mode, dimmer in light mode and on mobile. */
 export function moonOpacity({ dark, mobile }) {
-  const base = dark ? 0.85 : 0.5;
+  const base = dark ? 0.95 : 0.6;
   return mobile ? base * 0.85 : base;
 }
 

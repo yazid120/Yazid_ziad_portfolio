@@ -79,11 +79,11 @@ function Moon({ motion, pointer, onReady }) {
   return (
     <group ref={group}>
       <mesh ref={sphere} rotation={[0.1, -1.2, 0]}>
-        <sphereGeometry args={[1, 64, 64]} />
-        <meshStandardMaterial map={map} roughness={1} metalness={0} emissive="#ffffff" emissiveIntensity={0.12} />
+        <sphereGeometry args={[1, 32, 32]} />
+        <meshStandardMaterial map={map} roughness={1} metalness={0} emissive="#ffffff" emissiveIntensity={0.25} />
       </mesh>
       <mesh scale={1.22}>
-        <sphereGeometry args={[1, 64, 64]} />
+        <sphereGeometry args={[1, 32, 32]} />
         <shaderMaterial
           vertexShader={GLOW_VERTEX}
           fragmentShader={GLOW_FRAGMENT}
@@ -154,8 +154,8 @@ export default function Moon3D({ dark }) {
           camera={{ position: [0, 0, 3], fov: 45 }}
           gl={{ alpha: true, antialias: true, powerPreference: "low-power" }}
         >
-          <ambientLight intensity={0.6} />
-          <directionalLight position={[-2, 1.5, 2]} intensity={4} color="#ffffff" />
+          <ambientLight intensity={0.8} />
+          <directionalLight position={[-2, 1.5, 2]} intensity={4.5} color="#ffffff" />
           <Suspense fallback={null}>
             <Moon motion={motion} pointer={pointer} onReady={onReady} />
           </Suspense>
