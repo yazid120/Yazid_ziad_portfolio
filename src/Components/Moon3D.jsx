@@ -30,7 +30,7 @@ const GLOW_FRAGMENT = /* glsl */ `
   varying vec2 vUv;
   void main() {
     float facing = clamp(-dot(vNormal, vec3(0.0, 0.0, 1.0)), 0.0, 1.0);
-    float intensity = pow(facing, 1.6) * 1.4;
+    float intensity = pow(facing, 1.2) * 2.2;
     gl_FragColor = vec4(mix(colorA, colorB, vUv.y), clamp(intensity, 0.0, 1.0));
   }
 `;
@@ -82,7 +82,7 @@ function Moon({ motion, pointer, onReady }) {
         <sphereGeometry args={[1, 64, 64]} />
         <meshStandardMaterial map={map} roughness={1} metalness={0} />
       </mesh>
-      <mesh scale={1.2}>
+      <mesh scale={1.22}>
         <sphereGeometry args={[1, 64, 64]} />
         <shaderMaterial
           vertexShader={GLOW_VERTEX}
@@ -149,13 +149,14 @@ export default function Moon3D({ dark }) {
       <MoonErrorBoundary>
         <Canvas
           dpr={[1, 1.5]}
+          style={{ pointerEvents: "none" }}
           frameloop={frameloop}
           camera={{ position: [0, 0, 3], fov: 45 }}
           gl={{ alpha: true, antialias: true, powerPreference: "low-power" }}
         >
-          <ambientLight intensity={0.15} />
-          <directionalLight position={[-3, 2, 2]} intensity={2.6} color="#c7d2fe" />
-          <directionalLight position={[3, 0, -2]} intensity={1.5} color="#8b5cf6" />
+          <ambientLight intensity={0.06} />
+          <directionalLight position={[-3, 1.5, 1]} intensity={3.2} color="#dbeafe" />
+          <directionalLight position={[3, 0.5, -1]} intensity={1.2} color="#8b5cf6" />
           <Suspense fallback={null}>
             <Moon motion={motion} pointer={pointer} onReady={onReady} />
           </Suspense>

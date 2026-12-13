@@ -1,6 +1,19 @@
-import React from "react";
+import React, { Suspense, useEffect, useState } from "react";
 import Person from "../../public/assets/images/1745831090805.jpg"
 import { Link } from "react-scroll"
+
+const Moon3D = React.lazy(() => import("./Moon3D"));
+
+/** Tracks the `dark` class on <body> so the moon can adapt when the theme changes. */
+function useBodyDark() {
+    const [dark, setDark] = useState(() => document.body.classList.contains("dark"));
+    useEffect(() => {
+        const mo = new MutationObserver(() => setDark(document.body.classList.contains("dark")));
+        mo.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+        return () => mo.disconnect();
+    }, []);
+    return dark;
+}
 
 
 const PresentationSection = function ({ onOpenServices }) {
@@ -10,9 +23,14 @@ const PresentationSection = function ({ onOpenServices }) {
         { link_name: "Certification", section_id: "section-certification" },
         { link_name: "Skills", section_id: "section-2" },
     ];
+    const dark = useBodyDark();
 
     return (
         <section className="hero-section" id="section-home">
+            <Suspense fallback={null}>
+                <Moon3D dark={dark} />
+            </Suspense>
+
             {/* Avatar with animated gradient ring */}
             <div className="hero-avatar-wrapper">
                 <div className="hero-avatar-ring"></div>

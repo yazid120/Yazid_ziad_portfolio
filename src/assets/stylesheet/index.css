@@ -85,6 +85,32 @@ button:focus-visible {
   max-width: 64rem;
   margin: 0 auto;
   text-align: center;
+  position: relative;
+  isolation: isolate;
+}
+
+/* Hero content sits above the 3D moon backdrop */
+.hero-section > *:not(.hero-moon) {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-moon {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: min(100%, 720px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  pointer-events: none;
+  transition: opacity 1.2s ease;
+}
+
+@media (max-width: 640px) {
+  .hero-moon {
+    width: min(100%, 520px);
+  }
 }
 
 .hero-avatar-wrapper {
